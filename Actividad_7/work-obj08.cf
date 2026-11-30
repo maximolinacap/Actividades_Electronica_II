@@ -1,0 +1,10 @@
+v 4
+file . "src/calculadora_tb.vhd" "e2fddf433e542eda11f859997e25611ba2b2e1d2" "20261127030117.611":
+  entity calculadora_tb at 1( 0) + 0 on 15;
+  architecture behavior of calculadora_tb at 10( 176) + 0 on 16;
+file . "src/alu.vhd" "afcd2083277721db6994bab87cb93fb2885c92a5" "20261127030117.172":
+  entity alu at 1( 0) + 0 on 11;
+  architecture behavioral of alu at 18( 479) + 0 on 12;
+file . "src/calculadora.vhd" "c2a41b01e95f174c4f7dc36fbb38b6012d4b231b" "20261127030117.370":
+  entity calculadora at 1( 0) + 0 on 13;
+  architecture behavioral of calculadora at 15( 529) + 0 on 14;
