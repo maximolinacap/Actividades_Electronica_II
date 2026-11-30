@@ -18,7 +18,6 @@ architecture Behavior of calculadora_tb is
     end component;
 
 
-    -- Señales de estímulo y monitoreo
     signal clk          : std_logic := '0';
     signal x            : std_logic_vector(7 downto 0) := (others => '0');
     signal display_7seg : std_logic_vector(6 downto 0);

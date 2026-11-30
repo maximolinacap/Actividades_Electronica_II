@@ -31,24 +31,19 @@ architecture Behavioral of calculadora is
     signal reg_B : std_logic_vector(3 downto 0) := (others => '0');
 
 
-    -- Interconexión interna con la ALU
     signal alu_y : std_logic_vector(3 downto 0);
     signal alu_z : std_logic;
 
 
-    -- Etapas de sincronización para detección de flancos síncronos
     signal x4_q1, x4_q2 : std_logic := '0';
     signal x5_q1, x5_q2 : std_logic := '0';
     signal x6_q1, x6_q2 : std_logic := '0';
 
 
-    -- Pulsos limpios de un ciclo de reloj
     signal pulse_load_A     : std_logic;
     signal pulse_load_B     : std_logic;
     signal pulse_load_A_alu : std_logic;
 
-
-    -- Bus de datos hacia el decodificador de display
     signal reg_display : std_logic_vector(3 downto 0);
 
 
@@ -57,7 +52,7 @@ begin
     alu_inst: alu
         generic map ( W => 4 )
         port map (
-            sel_fn => x(3 downto 0),  -- Selección tomada de los 4 bits del panel
+            sel_fn => x(3 downto 0),  -- Selección tomada de los 4 bits 
             A      => reg_A,
             B      => reg_B,
             Y      => alu_y,
@@ -74,9 +69,9 @@ begin
     end process;
 
 
-    pulse_load_A     <= x4_q1 and (not x4_q2); -- Flanco en x(4) -> Cargar A desde x
-    pulse_load_B     <= x5_q1 and (not x5_q2); -- Flanco en x(5) -> Cargar B desde x
-    pulse_load_A_alu <= x6_q1 and (not x6_q2); -- Flanco en x(6) -> Cargar A desde ALU (Y)
+    pulse_load_A     <= x4_q1 and (not x4_q2); 
+    pulse_load_B     <= x5_q1 and (not x5_q2); 
+    pulse_load_A_alu <= x6_q1 and (not x6_q2); 
 
     -- 3. Actualización Síncrona de los Registros A y B
     process(clk)
