@@ -49,25 +49,25 @@ begin
 
         -- Paso 1: Cargar A = 3 ("0011")
         x <= "00000011"; wait for 100 ns;
-        x(4) <= '1'; wait for 200 ns; -- Pulso en x(4)
+        x(4) <= '1'; wait for 200 ns; 
         x(4) <= '0'; wait for 200 ns;
 
 
         -- Paso 2: Cargar B = 2 ("0010")
         x <= "00000010"; wait for 100 ns;
-        x(5) <= '1'; wait for 200 ns; -- Pulso en x(5)
+        x(5) <= '1'; wait for 200 ns; 
         x(5) <= '0'; wait for 200 ns;
 
 
         -- Paso 3: Ejecutar Suma A + B (sel_fn = "0000") -> Guardar en A (A = 5)
         x <= "00000000"; wait for 100 ns;
-        x(6) <= '1'; wait for 200 ns; -- Pulso en x(6)
+        x(6) <= '1'; wait for 200 ns; 
         x(6) <= '0'; wait for 200 ns;
 
 
         -- Paso 4: Probar Resta A - B (5 - 2 = 3 -> Guardar en A)
         x <= "00000001"; wait for 100 ns;
-        x(6) <= '1'; wait for 200 ns; -- Pulso en x(6)
+        x(6) <= '1'; wait for 200 ns; 
         x(6) <= '0'; wait for 200 ns;
 
 
