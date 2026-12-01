@@ -6,10 +6,10 @@ entity calculadora is
     Port (
         clk          : in  STD_LOGIC;                     
         x            : in  STD_LOGIC_VECTOR(7 downto 0);  
-        display_7seg : out STD_LOGIC_VECTOR(6 downto 0);  
-        display_dp   : out STD_LOGIC                      
+        display : out STD_LOGIC_VECTOR(7 downto 0) 
+                            
     );
-end calculadora;
+end entity calculadora;
 
 
 architecture Behavioral of calculadora is
@@ -45,6 +45,7 @@ architecture Behavioral of calculadora is
     signal pulse_load_A_alu : std_logic;
 
     signal reg_display : std_logic_vector(3 downto 0);
+    signal seg_7 : std_logic_vector(6 downto 0);
 
 
 begin
@@ -79,7 +80,8 @@ begin
         if rising_edge(clk) then
             if pulse_load_A = '1' then
                 reg_A <= x(3 downto 0);
-            elsif pulse_load_A_alu = '1' then
+                end if;
+             if pulse_load_A_alu = '1' then
                 reg_A <= alu_y;
             end if;
             if pulse_load_B = '1' then
@@ -93,27 +95,28 @@ begin
     process(reg_display)
     begin
         case reg_display is
-            when "0000" => display_7seg <= "1111110"; -- 0
-            when "0001" => display_7seg <= "0110000"; -- 1
-            when "0010" => display_7seg <= "1101101"; -- 2
-            when "0011" => display_7seg <= "1111001"; -- 3
-            when "0100" => display_7seg <= "0110011"; -- 4
-            when "0101" => display_7seg <= "1011011"; -- 5
-            when "0110" => display_7seg <= "1011111"; -- 6
-            when "0111" => display_7seg <= "1110000"; -- 7
-            when "1000" => display_7seg <= "1111111"; -- 8
-            when "1001" => display_7seg <= "1110011"; -- 9
-            when "1010" => display_7seg <= "1110111"; -- A
-            when "1011" => display_7seg <= "0011111"; -- b
-            when "1100" => display_7seg <= "1001110"; -- C
-            when "1101" => display_7seg <= "0111101"; -- d
-            when "1110" => display_7seg <= "1001111"; -- E
-            when "1111" => display_7seg <= "1000111"; -- F
-            when others => display_7seg <= "0000000";
+            when "0000" => seg_7 <= "0111111"; -- 0
+            when "0001" => seg_7 <= "0000110"; -- 1
+            when "0010" => seg_7 <= "1011011"; -- 2
+            when "0011" => seg_7 <= "1001111"; -- 3
+            when "0100" => seg_7 <= "1100110"; -- 4
+            when "0101" => seg_7 <= "1101101"; -- 5
+            when "0110" => seg_7 <= "1111101"; -- 6
+            when "0111" => seg_7 <= "0000111"; -- 7
+            when "1000" => seg_7 <= "1111111"; -- 8
+            when "1001" => seg_7 <= "1101111"; -- 9
+            when "1010" => seg_7 <= "1110111"; -- A
+            when "1011" => seg_7 <= "1111100"; -- b
+            when "1100" => seg_7 <= "0111001"; -- C
+            when "1101" => seg_7 <= "1011110"; -- d
+            when "1110" => seg_7 <= "1111001"; -- E
+            when "1111" => seg_7 <= "1110001"; -- F
+            when others => seg_7 <= "0000000";
         end case;
     end process;
 
-    display_dp <= alu_z;
+    display <= alu_z & seg_7;
+    
 
 
 end Behavioral;
